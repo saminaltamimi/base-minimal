@@ -1,0 +1,16 @@
+[Unit]
+Description=Run `tailscale up` at boot with preauth key
+Wants=network-online.target
+After=network-online.target tailscaled.service
+Requires=tailscaled.service
+ConditionPathExists=/etc/default/tailscale
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/default/tailscale
+# Use the exact flag form you provided:
+ExecStart=/usr/bin/tailscale up --auth-key=${TS_AUTHKEY} --hostname=${HOSTNAME} --ssh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[[customizations.user]]
+name = "example"
+password = "secure_password!"
+groups = ["wheel"]
+
+[[customizations.filesystem]]
+mountpoint = "/"
+minsize = "30 GiB"
+
+[customizations.kernel]
+append = "efi=disable_early_pci_dma gather_data_sampling=force amd_iommu=force_isolation debugfs=off oops=panic module.sig_enforce=1 init_on_alloc=1 init_on_free=1 slab_nomerge page_alloc.shuffle=1 randomize_kstack_offset=on vsyscall=none random.trust_cpu=off random.trust_bootloader=off iommu=force intel_iommu=on iommu.passthrough=0 iommu.strict=1 pti=on vdso32=0 lockdown=confidentiality mitigations=auto,nosmt spectre_v2=on spec_store_bypass_disable=on l1d_flush=on l1tf=full,force kvm-intel.vmentry_l1d_flush=always kvm.mitigate_smt_rsb=1 ssbd=force-on loglevel=0 rd.shell=0 rd.emergency=halt"

@@ -9,6 +9,7 @@ ConditionPathExists=/etc/default/tailscale
 Type=oneshot
 EnvironmentFile=/etc/default/tailscale
 ExecStart=/usr/bin/tailscale up --auth-key=${TS_AUTHKEY} --hostname=${HOSTNAME} --ssh
+ExecStop=/usr/bin/tailscale down --accept-risk=all
 RemainAfterExit=yes
 
 [Install]
